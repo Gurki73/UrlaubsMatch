@@ -122,6 +122,18 @@
       table.appendChild(row);
     });
     app.appendChild(table);
+    const analysisApi = window.UrlaubsMatchAnalysis;
+    if (analysisApi && typeof analysisApi.analyzePair === "function") {
+      const analysis = analysisApi.analyzePair(state.quiz, results[0].profile, results[1].profile);
+      const names = function (list) {
+        return list.length ? list.map(function (item) { return item.category; }).join(", ") : "–";
+      };
+      app.appendChild(el("p", "Einig: " + names(analysis.locked)));
+      app.appendChild(el("p", "Aufs Brett: " + names(analysis.boardRows)));
+      app.appendChild(el("p", "Zeit-Limit: " + analysis.modifiers.zeit + ", Budget-Limit: " + analysis.modifiers.budget));
+      app.appendChild(el("p", "Beginnt: " + (analysis.starter === "tie" ? "unentschieden" : "Person " + analysis.starter)));
+      analysis.warnings.forEach(function (warning) { app.appendChild(el("p", "Warnung: " + warning)); });
+    }
 
     results.forEach(function (result, i) {
       result.warnings.forEach(function (warning) {

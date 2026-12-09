@@ -43,4 +43,4 @@
     }
 
     global.UrlaubsMatchScoring = { scorePerson: scorePerson };
-})(window);
+})(typeof window !== "undefined" ? window : globalThis);
