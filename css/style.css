@@ -3,3 +3,7 @@ body {
   margin: 0;
   padding: 2rem;
 }
+
+button { margin: 0.25rem; padding: 0.5rem 1rem; }
+button[aria-pressed="true"] { outline: 3px solid; }
+td, th { padding: 0.25rem 1rem; text-align: left; }
