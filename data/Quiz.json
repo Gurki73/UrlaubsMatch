@@ -1,0 +1,193 @@
+{
+    "version": 1,
+    "categories": [
+        "entdecken",
+        "genuss",
+        "entspannung",
+        "aktiv",
+        "party",
+        "kultur"
+    ],
+    "modifiers": [
+        "budget",
+        "zeit"
+    ],
+    "contextFactor": {
+        "wish": 1,
+        "nogo": -1,
+        "fee": 1
+    },
+    "rounds": [
+        {
+            "id": "r1",
+            "context": "wish",
+            "pick": 1,
+            "question": "Wohin zieht es dich?",
+            "options": [
+                {
+                    "id": "stadt",
+                    "label": "Stadt & Kultur",
+                    "image": null,
+                    "scores": {
+                        "kultur": 3,
+                        "genuss": 1
+                    }
+                },
+                {
+                    "id": "natur",
+                    "label": "Natur",
+                    "image": null,
+                    "scores": {
+                        "entdecken": 2,
+                        "aktiv": 2,
+                        "entspannung": 1
+                    }
+                },
+                {
+                    "id": "strandparty",
+                    "label": "Strandparty",
+                    "image": null,
+                    "scores": {
+                        "party": 3,
+                        "entspannung": 1
+                    }
+                },
+                {
+                    "id": "bucht",
+                    "label": "Einsame Bucht",
+                    "image": null,
+                    "scores": {
+                        "entspannung": 3,
+                        "entdecken": 1
+                    }
+                }
+            ]
+        },
+        {
+            "id": "r2",
+            "context": "nogo",
+            "pick": 3,
+            "question": "Was würde dir den Urlaub verderben?",
+            "options": [
+                {
+                    "id": "flughafen",
+                    "label": "Langer Flughafen-Transfer",
+                    "image": null,
+                    "scores": {
+                        "zeit": 2
+                    }
+                },
+                {
+                    "id": "stau",
+                    "label": "Stundenlang im Stau",
+                    "image": null,
+                    "scores": {
+                        "zeit": 2
+                    }
+                },
+                {
+                    "id": "vollerstrand",
+                    "label": "Überfüllter Strand",
+                    "image": null,
+                    "scores": {
+                        "entspannung": 2,
+                        "party": 1
+                    }
+                },
+                {
+                    "id": "partylaerm",
+                    "label": "Nachts Partylärm",
+                    "image": null,
+                    "scores": {
+                        "party": 2
+                    }
+                }
+            ]
+        },
+        {
+            "id": "r3",
+            "context": "wish",
+            "pick": 1,
+            "question": "Wo isst du am liebsten?",
+            "options": [
+                {
+                    "id": "buffet",
+                    "label": "Reichhaltiges Frühstücksbuffet",
+                    "image": null,
+                    "scores": {
+                        "entspannung": 1,
+                        "genuss": 1
+                    }
+                },
+                {
+                    "id": "strassencafe",
+                    "label": "Kleines Straßencafé",
+                    "image": null,
+                    "scores": {
+                        "kultur": 1,
+                        "entdecken": 1
+                    }
+                },
+                {
+                    "id": "candlelight",
+                    "label": "Candle-Light-Dinner",
+                    "image": null,
+                    "scores": {
+                        "genuss": 3,
+                        "budget": 1
+                    }
+                },
+                {
+                    "id": "streetfood",
+                    "label": "Chinesischer Streetfood-Stand",
+                    "image": null,
+                    "scores": {
+                        "entdecken": 2,
+                        "budget": -1
+                    }
+                }
+            ]
+        },
+        {
+            "id": "r4",
+            "context": "fee",
+            "pick": 1,
+            "question": "Eine gute Fee erfüllt dir einen Wunsch:",
+            "options": [
+                {
+                    "id": "zeit",
+                    "label": "Mehr Zeit",
+                    "image": null,
+                    "scores": {
+                        "entspannung": 1
+                    }
+                },
+                {
+                    "id": "geld",
+                    "label": "Mehr Geld",
+                    "image": null,
+                    "scores": {
+                        "budget": -1
+                    }
+                },
+                {
+                    "id": "zweisamkeit",
+                    "label": "Mehr Zweisamkeit",
+                    "image": null,
+                    "scores": {
+                        "genuss": 1,
+                        "entspannung": 1
+                    }
+                },
+                {
+                    "id": "stress",
+                    "label": "Weniger Stress",
+                    "image": null,
+                    "scores": {
+                        "zeit": -3
+                    }
+                }
+            ]
+        }
+    ]
+}
