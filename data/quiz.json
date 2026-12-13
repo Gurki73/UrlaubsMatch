@@ -1,5 +1,6 @@
 {
-    "version": 1,
+    "version": 2,
+    "imageBase": "StockPhotos/",
     "categories": [
         "entdecken",
         "genuss",
@@ -22,31 +23,162 @@
             "id": "r1",
             "context": "wish",
             "pick": 1,
+            "header": null,
+            "parent": null,
             "question": "Wohin zieht es dich?",
             "options": [
                 {
                     "id": "stadt",
                     "label": "Stadt & Kultur",
-                    "image": null,
+                    "image": "1A_Culture.png",
                     "scores": {
-                        "kultur": 3,
+                        "kultur": 2,
                         "genuss": 1
                     }
                 },
                 {
                     "id": "natur",
                     "label": "Natur",
-                    "image": null,
+                    "image": "1B_Nature.png",
                     "scores": {
                         "entdecken": 2,
-                        "aktiv": 2,
+                        "aktiv": 1,
                         "entspannung": 1
+                    }
+                },
+                {
+                    "id": "strand",
+                    "label": "Strand",
+                    "image": "1C_Beach.png",
+                    "scores": {
+                        "entspannung": 2,
+                        "party": 1
+                    }
+                },
+                {
+                    "id": "aktivitaet",
+                    "label": "Aktivität",
+                    "image": "1D_Active.png",
+                    "scores": {
+                        "aktiv": 2,
+                        "entdecken": 1
+                    }
+                }
+            ]
+        },
+        {
+            "id": "r2",
+            "context": "wish",
+            "pick": 1,
+            "header": null,
+            "parent": "r1",
+            "question": "Was reizt dich daran am meisten?",
+            "options": [
+                {
+                    "id": "museum",
+                    "label": "Museum",
+                    "image": "2A_Culture_A_Museum.png",
+                    "parentOption": "stadt",
+                    "scores": {
+                        "kultur": 3,
+                        "entdecken": 1
+                    }
+                },
+                {
+                    "id": "technoparty",
+                    "label": "Techno-Party",
+                    "image": "2A_Culture_B_TechnoParty.png",
+                    "parentOption": "stadt",
+                    "scores": {
+                        "party": 3
+                    }
+                },
+                {
+                    "id": "shopping",
+                    "label": "Shopping",
+                    "image": "2A_Culture_C_ShoppingMall.png",
+                    "parentOption": "stadt",
+                    "scores": {
+                        "genuss": 1,
+                        "budget": 1
+                    }
+                },
+                {
+                    "id": "altstadt",
+                    "label": "Altstadt",
+                    "image": "2A_Culture_D_OldTown.png",
+                    "parentOption": "stadt",
+                    "scores": {
+                        "kultur": 2,
+                        "entdecken": 2
+                    }
+                },
+                {
+                    "id": "yoga",
+                    "label": "Yoga-Stunde",
+                    "image": "2B_Nature_A_YogaLesson.png",
+                    "parentOption": "natur",
+                    "scores": {
+                        "entspannung": 3,
+                        "aktiv": 1
+                    }
+                },
+                {
+                    "id": "wandern",
+                    "label": "Bergwandern",
+                    "image": "2B_Nature_B_MountainHiking.png",
+                    "parentOption": "natur",
+                    "scores": {
+                        "aktiv": 3,
+                        "entdecken": 1
+                    }
+                },
+                {
+                    "id": "zoo",
+                    "label": "Zoo",
+                    "image": "2B_Nature_C_Zoo.png",
+                    "parentOption": "natur",
+                    "scores": {
+                        "entdecken": 2,
+                        "entspannung": 1
+                    }
+                },
+                {
+                    "id": "vulkan",
+                    "label": "Aktiver Vulkan",
+                    "image": "2B_Nature_D_ActiveVulcano.png",
+                    "parentOption": "natur",
+                    "scores": {
+                        "entdecken": 3,
+                        "aktiv": 1
+                    }
+                },
+                {
+                    "id": "ostsee",
+                    "label": "Ostsee",
+                    "image": "2C_Beach_A_BalticSea.png",
+                    "parentOption": "strand",
+                    "scores": {
+                        "entspannung": 2,
+                        "budget": -1
+                    }
+                },
+                {
+                    "id": "malediven",
+                    "label": "Malediven",
+                    "image": "2C_Beach_B_Maledives.png",
+                    "parentOption": "strand",
+                    "scores": {
+                        "entspannung": 3,
+                        "genuss": 1,
+                        "budget": 2
                     }
                 },
                 {
                     "id": "strandparty",
                     "label": "Strandparty",
-                    "image": null,
+                    "image": "2C_Beach_C_BeachParty.png",
+                    "parentOption": "strand",
                     "scores": {
                         "party": 3,
                         "entspannung": 1
@@ -55,32 +187,85 @@
                 {
                     "id": "bucht",
                     "label": "Einsame Bucht",
-                    "image": null,
+                    "image": "2C_Beach_D_LonelyBay.png",
+                    "parentOption": "strand",
                     "scores": {
                         "entspannung": 3,
                         "entdecken": 1
+                    }
+                },
+                {
+                    "id": "flamenco",
+                    "label": "Flamenco tanzen",
+                    "image": "2D_Active_A_Flamenco.png",
+                    "parentOption": "aktivitaet",
+                    "scores": {
+                        "kultur": 2,
+                        "aktiv": 1,
+                        "genuss": 1
+                    }
+                },
+                {
+                    "id": "angeln",
+                    "label": "Angeln",
+                    "image": "2D_Active_B_Fishing.png",
+                    "parentOption": "aktivitaet",
+                    "scores": {
+                        "entspannung": 2,
+                        "aktiv": 1
+                    }
+                },
+                {
+                    "id": "rafting",
+                    "label": "Gemütliches Wildwasser",
+                    "image": "2D_Active_C_SlowWaterRafingrafting.png",
+                    "parentOption": "aktivitaet",
+                    "scores": {
+                        "aktiv": 2,
+                        "entdecken": 1,
+                        "entspannung": 1
+                    }
+                },
+                {
+                    "id": "freizeitpark",
+                    "label": "Freizeitpark",
+                    "image": "2D_Active_D_ThemeParc.png",
+                    "parentOption": "aktivitaet",
+                    "scores": {
+                        "aktiv": 2,
+                        "party": 1
                     }
                 }
             ]
         },
         {
-            "id": "r2",
+            "id": "r3",
             "context": "nogo",
             "pick": 3,
+            "header": null,
+            "parent": null,
             "question": "Was würde dir den Urlaub verderben?",
             "options": [
                 {
-                    "id": "flughafen",
-                    "label": "Langer Flughafen-Transfer",
-                    "image": null,
+                    "id": "stau",
+                    "label": "Stundenlang im Stau",
+                    "image": "3A_Dislike_A_TrafficJam.png",
                     "scores": {
                         "zeit": 2
                     }
                 },
                 {
-                    "id": "stau",
-                    "label": "Stundenlang im Stau",
-                    "image": null,
+                    "id": "baulaerm",
+                    "label": "Lärm und Presslufthammer",
+                    "image": "3B_Dislike_B_Noise.png",
+                    "scores": {
+                        "entspannung": 2
+                    }
+                },
+                {
+                    "id": "flughafen",
+                    "label": "Lange Flughafen-Kontrollen",
+                    "image": "3C_Dislike_C_AirportCheck.png",
                     "scores": {
                         "zeit": 2
                     }
@@ -88,41 +273,92 @@
                 {
                     "id": "vollerstrand",
                     "label": "Überfüllter Strand",
-                    "image": null,
+                    "image": "3D_Dislike_D_FullBeach.png",
                     "scores": {
                         "entspannung": 2,
                         "party": 1
-                    }
-                },
-                {
-                    "id": "partylaerm",
-                    "label": "Nachts Partylärm",
-                    "image": null,
-                    "scores": {
-                        "party": 2
                     }
                 }
             ]
         },
         {
-            "id": "r3",
+            "id": "r4",
             "context": "wish",
             "pick": 1,
-            "question": "Wo isst du am liebsten?",
+            "header": null,
+            "parent": null,
+            "question": "Was ist dir an deiner Unterkunft und am Ort wichtig?",
             "options": [
                 {
-                    "id": "buffet",
-                    "label": "Reichhaltiges Frühstücksbuffet",
-                    "image": null,
+                    "id": "essen",
+                    "label": "Essen",
+                    "image": "4A_Food.png",
                     "scores": {
-                        "entspannung": 1,
-                        "genuss": 1
+                        "genuss": 2
+                    }
+                },
+                {
+                    "id": "luxus",
+                    "label": "Luxus-Unterkunft",
+                    "image": "4B_Luxus.png",
+                    "scores": {
+                        "genuss": 2,
+                        "budget": 2
+                    }
+                },
+                {
+                    "id": "selbst",
+                    "label": "Zimmer mit Mini-Küche",
+                    "image": "4C_Indipendence.png",
+                    "scores": {
+                        "entdecken": 2,
+                        "budget": -1
+                    }
+                },
+                {
+                    "id": "zentral",
+                    "label": "Zentrale Lage",
+                    "image": "4D_Central.png",
+                    "scores": {
+                        "kultur": 1,
+                        "entdecken": 1
+                    }
+                }
+            ]
+        },
+        {
+            "id": "r5",
+            "context": "wish",
+            "pick": 1,
+            "header": null,
+            "parent": "r4",
+            "question": "Was gefällt dir davon am meisten?",
+            "options": [
+                {
+                    "id": "streetfood",
+                    "label": "Chinesisches Streetfood",
+                    "image": "5A_Food_A_ShadyChineseStreetfood.png",
+                    "parentOption": "essen",
+                    "scores": {
+                        "entdecken": 2,
+                        "budget": -1
+                    }
+                },
+                {
+                    "id": "buffet",
+                    "label": "Frühstücksbuffet",
+                    "image": "5A_Food_B_BreakfastBuffet.png",
+                    "parentOption": "essen",
+                    "scores": {
+                        "genuss": 1,
+                        "entspannung": 1
                     }
                 },
                 {
                     "id": "strassencafe",
-                    "label": "Kleines Straßencafé",
-                    "image": null,
+                    "label": "Straßencafé",
+                    "image": "5A_Food_C_StreetCafe.png",
+                    "parentOption": "essen",
                     "scores": {
                         "kultur": 1,
                         "entdecken": 1
@@ -131,60 +367,177 @@
                 {
                     "id": "candlelight",
                     "label": "Candle-Light-Dinner",
-                    "image": null,
+                    "image": "5A_Food_D_CandleLightDinner.png",
+                    "parentOption": "essen",
                     "scores": {
                         "genuss": 3,
                         "budget": 1
                     }
                 },
                 {
-                    "id": "streetfood",
-                    "label": "Chinesischer Streetfood-Stand",
-                    "image": null,
+                    "id": "golf",
+                    "label": "Golfplatz",
+                    "image": "5B_Luxus_A_GolfCourse.png",
+                    "parentOption": "luxus",
+                    "scores": {
+                        "genuss": 2,
+                        "aktiv": 1,
+                        "budget": 2
+                    }
+                },
+                {
+                    "id": "zimmerservice",
+                    "label": "Zimmerservice",
+                    "image": "5B_Luxus_B_RoomService.png",
+                    "parentOption": "luxus",
+                    "scores": {
+                        "entspannung": 2,
+                        "genuss": 1,
+                        "budget": 1
+                    }
+                },
+                {
+                    "id": "pool",
+                    "label": "Hotelpool",
+                    "image": "5B_Luxus_C_Pool.png",
+                    "parentOption": "luxus",
+                    "scores": {
+                        "entspannung": 3
+                    }
+                },
+                {
+                    "id": "casino",
+                    "label": "Casino",
+                    "image": "5B_Luxus_D_Casino.png",
+                    "parentOption": "luxus",
+                    "scores": {
+                        "party": 2,
+                        "genuss": 1,
+                        "budget": 2
+                    }
+                },
+                {
+                    "id": "wochenmarkt",
+                    "label": "Wochenmarkt",
+                    "image": "5C_Indipendence_A_FarmerMarket.png",
+                    "parentOption": "selbst",
                     "scores": {
                         "entdecken": 2,
+                        "genuss": 1,
                         "budget": -1
+                    }
+                },
+                {
+                    "id": "gassenladen",
+                    "label": "Versteckter Laden in der Gasse",
+                    "image": "5C_Indipendence_B_BackstreetTrader.png",
+                    "parentOption": "selbst",
+                    "scores": {
+                        "entdecken": 3
+                    }
+                },
+                {
+                    "id": "kochkurs",
+                    "label": "Kochkurs",
+                    "image": "5C_Indipendence_C_CookingClass.png",
+                    "parentOption": "selbst",
+                    "scores": {
+                        "genuss": 2,
+                        "kultur": 1,
+                        "entdecken": 1
+                    }
+                },
+                {
+                    "id": "balkonfruehstueck",
+                    "label": "Frühstück auf dem Balkon",
+                    "image": "5C_Indipendence_D_BalonyBreakfast.png",
+                    "parentOption": "selbst",
+                    "scores": {
+                        "entspannung": 2,
+                        "genuss": 1
+                    }
+                },
+                {
+                    "id": "escooter",
+                    "label": "E-Scooter mieten",
+                    "image": "5D_Central_A_Rent-EScooters.png",
+                    "parentOption": "zentral",
+                    "scores": {
+                        "aktiv": 1,
+                        "entdecken": 2
+                    }
+                },
+                {
+                    "id": "einkaufsviertel",
+                    "label": "Einkaufsviertel",
+                    "image": "5D_Central_B_ShoppingDisrict.png",
+                    "parentOption": "zentral",
+                    "scores": {
+                        "genuss": 1,
+                        "budget": 1
+                    }
+                },
+                {
+                    "id": "foodcourt",
+                    "label": "Food Court",
+                    "image": "5D_Central_C_FoodCourt.png",
+                    "parentOption": "zentral",
+                    "scores": {
+                        "genuss": 1,
+                        "budget": -1
+                    }
+                },
+                {
+                    "id": "sightseeingbus",
+                    "label": "Sightseeing-Bus",
+                    "image": "5D_Central_D_SightseeingBus.png",
+                    "parentOption": "zentral",
+                    "scores": {
+                        "kultur": 2,
+                        "entspannung": 1
                     }
                 }
             ]
         },
         {
-            "id": "r4",
+            "id": "r6",
             "context": "fee",
             "pick": 1,
+            "header": "6_Wish_GoodFairy.png",
+            "parent": null,
             "question": "Eine gute Fee erfüllt dir einen Wunsch:",
             "options": [
                 {
-                    "id": "zeit",
-                    "label": "Mehr Zeit",
-                    "image": null,
-                    "scores": {
-                        "entspannung": 1
-                    }
-                },
-                {
                     "id": "geld",
                     "label": "Mehr Geld",
-                    "image": null,
+                    "image": "6A_Wish_Money.png",
                     "scores": {
                         "budget": -1
                     }
                 },
                 {
-                    "id": "zweisamkeit",
-                    "label": "Mehr Zweisamkeit",
-                    "image": null,
+                    "id": "zeit",
+                    "label": "Mehr Zeit",
+                    "image": "6B_Wish_Time.png",
                     "scores": {
-                        "genuss": 1,
                         "entspannung": 1
                     }
                 },
                 {
                     "id": "stress",
                     "label": "Weniger Stress",
-                    "image": null,
+                    "image": "6C_Wish_LessStress.png",
                     "scores": {
                         "zeit": -3
+                    }
+                },
+                {
+                    "id": "romantik",
+                    "label": "Mehr Romantik",
+                    "image": "6D_Wish_Romantic.png",
+                    "scores": {
+                        "genuss": 1,
+                        "entspannung": 1
                     }
                 }
             ]

@@ -2,6 +2,9 @@
   "use strict";
 
   const PLAYERS = ["Person A", "Person B"];
+
+  // the player who needs a vacation more urgently is player 0, the other is player 1
+
   const state = { quiz: null, player: 0, round: 0, answers: [{}, {}], selection: [] };
 
   function el(tag, text) {
@@ -39,42 +42,91 @@
     if (state.selection.length < max) { state.selection.push(id); }
   }
 
+  function imageNode(file, alt, width, onMissing) {
+    if (typeof file !== "string" || file === "") { return null; }
+    const base = (state.quiz && typeof state.quiz.imageBase === "string") ? state.quiz.imageBase : "";
+    const node = document.createElement("img");
+    node.src = "data/" + base + file;
+    node.alt = alt || "";
+    node.width = width;
+    node.addEventListener("error", function () {
+      console.error("Bild fehlt: " + node.src);
+      node.style.display = "none";
+      if (typeof onMissing === "function") { onMissing(); }
+    });
+    return node;
+  }
+
+  function visibleOptions(round) {
+    const options = round.options || [];
+    if (!round.parent) { return options; }
+    const chosen = (state.answers[state.player][round.parent] || [])[0];
+    return options.filter(function (option) { return option.parentOption === chosen; });
+  }
+
   function renderRound() {
     const round = (state.quiz.rounds || [])[state.round];
     if (!round) { finishPlayer(); return; }
-    const max = round.pick || 1;
-    state.selection = [];
+    const options = visibleOptions(round);
+    if (options.length === 0) {
+      console.error("Runde " + round.id + ": keine passenden Optionen, Runde wird übersprungen.");
+      state.round += 1;
+      renderRound();
+      return;
+    }
 
     const app = root();
     if (!app) { return; }
     app.appendChild(el("h2", PLAYERS[state.player]));
-    app.appendChild(el("p", round.question + (max > 1 ? " (bis zu " + max + ")" : "")));
+    const header = imageNode(round.header, "", 160);
+    if (header) { app.appendChild(header); }
 
-    const next = el("button", "Weiter");
-    next.disabled = true;
+    const questionNode = el("p", round.question);
+    questionNode.id = "question";
+    questionNode.tabIndex = -1;
+    app.appendChild(questionNode);
+
+    const group = el("div");
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-labelledby", "question");
+    app.appendChild(group);
+
     const buttons = [];
+    let committed = false;
 
-    (round.options || []).forEach(function (option) {
-      const button = el("button", option.label);
+    options.forEach(function (option) {
+      const button = el("button");
+      button.type = "button";
+      button.setAttribute("aria-label", option.label);
       button.setAttribute("aria-pressed", "false");
+      const label = el("span", option.label);
+      label.className = "visually-hidden";
+      const picture = imageNode(option.image, "", 160, function () { label.className = ""; });
+      if (picture) { button.appendChild(picture); } else { label.className = ""; }
+      button.appendChild(label);
+      const mark = el("span");
+      mark.setAttribute("aria-hidden", "true");
+      button.appendChild(mark);
+      buttons.push({ id: option.id, node: button, mark: mark });
+
       button.addEventListener("click", function () {
-        toggleSelection(option.id, max);
-        buttons.forEach(function (entry) {
-          entry.node.setAttribute("aria-pressed", String(state.selection.indexOf(entry.id) >= 0));
+        if (committed) { return; }
+        committed = true;
+        buttons.forEach(function (b) {
+          const on = b.id === option.id;
+          b.node.setAttribute("aria-pressed", on ? "true" : "false");
+          b.mark.textContent = on ? "✓" : "";
         });
-        next.disabled = state.selection.length === 0;
+        window.setTimeout(function () {
+          state.answers[state.player][round.id] = [option.id];
+          state.round += 1;
+          renderRound();
+        }, 250);
       });
-      buttons.push({ id: option.id, node: button });
-      app.appendChild(button);
+      group.appendChild(button);
     });
 
-    next.addEventListener("click", function () {
-      state.answers[state.player][round.id] = state.selection.slice();
-      state.round += 1;
-      renderRound();
-    });
-    app.appendChild(el("p"));
-    app.appendChild(next);
+    questionNode.focus();
   }
 
   function finishPlayer() {
@@ -101,9 +153,21 @@
       showError("Scoring-Modul nicht geladen (js/scoring.js eingebunden?).");
       return;
     }
-    const results = state.answers.map(function (answers) {
-      return scoring.scorePerson(state.quiz, answers);
-    });
+
+    let results;
+    try {
+      results = state.answers.map(function (answers) {
+        return scoring.scorePerson(state.quiz, answers);
+      });
+    } catch (err) {
+      console.error(err);
+      showError("Scoring fehlgeschlagen: " + err.message);
+      return;
+    }
+    if (!results[0] || !results[1] || !results[0].profile || !results[1].profile) {
+      showError("Scoring lieferte kein Profil.");
+      return;
+    }
 
     const app = root();
     if (!app) { return; }

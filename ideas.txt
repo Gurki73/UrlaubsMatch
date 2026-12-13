@@ -1,0 +1,13 @@
+✓1A city and culture -> ✓2A  museum, ✓2B Party , ✓2C Shopping and ✓2D Oldtown
+✓1B Nature -> ✓2A Yoga lesson, ✓2B hiking, ✓2C Zoo and ✓2D active vulcano
+✓1C Beach -> ✓2A baltic Sea , ✓2B Maledives, ✓2C Beach-Party ✓and 2d lonely Bay
+✓1D Action -> ✓2A Flamenco couple, ✓2B Fishing, ✓2C slow water rafing and ✓2D Theme parc
+
+3 what i hate : ✓3A Trafic Jams, ✓2B Noice/jackHammer ✓3C AirportCheck and ✓3D crowded Beach
+
+✓4A Food -> ✓5A shady chinese street food, ✓5B Hotel buffet, ✓5C street cafe and ✓5d canel light dinner  
+✓4B Luxory accomandation -> ✓5A Golf-course, ✓5B Room Service , ✓5C hotel Pool and ✓5D casino
+✓4C room with mirco kitchen -> ✓5A farmer market, ✓5B hidden backstreet shop, ✓5C cooking lesson  and ✓5D breakfast on balcony
+✓4D central location -> ✓5A rent an e scooter, ✓5B shopping district, ✓5C Food court and ✓5D sightseeing bus
+
+✓6 good fairy -> 6A more money, 6b More Time , 6C less stress and 6D more romantic
